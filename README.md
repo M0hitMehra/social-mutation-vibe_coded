@@ -1,5 +1,7 @@
 # 🔁 Recursive Corruption
 
+# Live link -> https://m0hitmehra.github.io/social-mutation-vibe_coded/
+
 **An experimental, real-time social simulation that visualizes how trust erodes, beliefs mutate, and false consensus emerges within a network of autonomous agents.**
 
 ---
