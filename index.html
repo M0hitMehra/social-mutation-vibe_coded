@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recursive Corruption</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Experimental Social Simulation</p>
+          <h1>Recursive Corruption</h1>
+        </div>
+        <div class="global-state">
+          <div class="stat-block">
+            <span>Population</span>
+            <strong id="populationValue">0</strong>
+          </div>
+          <div class="stat-block">
+            <span>Entropy</span>
+            <strong id="entropyValue">0.00</strong>
+          </div>
+          <div class="stat-block">
+            <span>Condition</span>
+            <strong id="conditionValue">Stable</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="simulation-frame">
+          <div class="frame-header">
+            <div>
+              <p>Observation Field</p>
+              <span>Trust, belief, memory, and contradiction propagate here.</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-stable"></i> coherent</span>
+              <span><i class="dot dot-shifted"></i> uncertain</span>
+              <span><i class="dot dot-ruptured"></i> fractured</span>
+            </div>
+          </div>
+          <canvas id="simulationCanvas" aria-label="Recursive Corruption simulation"></canvas>
+          <div class="ambient-readout">
+            <span id="networkPulse">Trust circulation nominal.</span>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="control-panel">
+            <div class="panel-heading">
+              <p>Disturbance Injection</p>
+              <span>Small changes only. The system handles the rest.</span>
+            </div>
+            <div class="glitch-grid">
+              <button data-glitch="lie">Introduce lie</button>
+              <button data-glitch="misremember">Alter memory</button>
+              <button data-glitch="steal">Divert resource</button>
+              <button data-glitch="contradiction">Seed contradiction</button>
+            </div>
+            <div class="slider-block">
+              <label for="glitchStrength">Glitch intensity</label>
+              <input id="glitchStrength" type="range" min="0.1" max="1" step="0.05" value="0.35" />
+              <div class="slider-labels">
+                <span>subtle</span>
+                <span id="glitchStrengthValue">0.35</span>
+                <span>insistent</span>
+              </div>
+            </div>
+            <button id="resetButton" class="secondary-button">Reset population</button>
+          </section>
+
+          <section class="logic-panel">
+            <div class="panel-heading">
+              <p>Internal Logic</p>
+              <span id="selectedEntityLabel">Select an entity to inspect its reasoning.</span>
+            </div>
+            <div class="logic-actions">
+              <button id="observeUnstableButton">Observe unstable entity</button>
+              <button id="observeRandomButton">Observe random entity</button>
+            </div>
+            <div class="entity-summary">
+              <div>
+                <span>Trust Bias</span>
+                <strong id="traitTrust">-</strong>
+              </div>
+              <div>
+                <span>Memory Persistence</span>
+                <strong id="traitMemory">-</strong>
+              </div>
+              <div>
+                <span>Belief Certainty</span>
+                <strong id="traitBelief">-</strong>
+              </div>
+            </div>
+            <div id="thoughtStream" class="thought-stream">
+              <p class="placeholder-thought">No internal state currently exposed.</p>
+            </div>
+          </section>
+
+          <section class="system-panel">
+            <div class="panel-heading">
+              <p>System Drift</p>
+              <span>Slow shifts accumulate here.</span>
+            </div>
+            <div class="metric-list">
+              <div>
+                <span>Consensus distortion</span>
+                <strong id="consensusValue">0%</strong>
+              </div>
+              <div>
+                <span>Memory conflict</span>
+                <strong id="conflictValue">0%</strong>
+              </div>
+              <div>
+                <span>Trust collapse</span>
+                <strong id="collapseValue">0%</strong>
+              </div>
+            </div>
+            <p id="systemNarrative" class="system-narrative">
+              The network remains self-consistent. Nothing important appears to be wrong.
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

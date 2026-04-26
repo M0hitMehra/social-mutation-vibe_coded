@@ -1,0 +1,352 @@
+:root {
+  --bg-a: #eef5f1;
+  --bg-b: #f8f6ef;
+  --panel: rgba(255, 255, 255, 0.55);
+  --panel-strong: rgba(255, 255, 255, 0.76);
+  --border: rgba(90, 108, 104, 0.16);
+  --text: #213238;
+  --muted: rgba(33, 50, 56, 0.58);
+  --accent: #8cb7a8;
+  --accent-warm: #d7b59d;
+  --danger-soft: #c78f8c;
+  --line: rgba(108, 144, 131, 0.22);
+  --shadow: 0 20px 60px rgba(98, 114, 112, 0.12);
+  --entropy-glow: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI Variable Text", "Aptos", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(215, 181, 157, 0.15), transparent 28%),
+    linear-gradient(135deg, var(--bg-a), var(--bg-b));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.03)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  opacity: calc(0.16 + var(--entropy-glow) * 0.22);
+  mix-blend-mode: soft-light;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 0.9;
+  font-weight: 500;
+}
+
+.global-state {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(108px, 1fr));
+  gap: 12px;
+  width: min(420px, 100%);
+}
+
+.stat-block,
+.control-panel,
+.logic-panel,
+.system-panel,
+.simulation-frame {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+}
+
+.stat-block {
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.stat-block span,
+.panel-heading span,
+.frame-header span,
+.ambient-readout,
+.metric-list span,
+.entity-summary span {
+  color: var(--muted);
+}
+
+.stat-block strong,
+.metric-list strong,
+.entity-summary strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.9fr);
+  gap: 18px;
+}
+
+.simulation-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 78vh;
+}
+
+.frame-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px 10px;
+}
+
+.frame-header p,
+.panel-heading p {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.dot-stable {
+  background: #8cb7a8;
+}
+
+.dot-shifted {
+  background: #d7b59d;
+}
+
+.dot-ruptured {
+  background: #c78f8c;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: calc(78vh - 78px);
+  min-height: 520px;
+}
+
+.ambient-readout {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.side-panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.control-panel,
+.logic-panel,
+.system-panel {
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.glitch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 8px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(33, 50, 56, 0.22);
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.secondary-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.slider-block {
+  margin-top: 18px;
+}
+
+.slider-block label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.entity-summary,
+.metric-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.logic-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.thought-stream {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  max-height: 300px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.thought-stream p,
+.system-narrative,
+.placeholder-thought {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.thought {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.system-narrative {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1080px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .simulation-frame {
+    min-height: auto;
+  }
+
+  canvas {
+    height: 62vh;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+  }
+
+  .global-state,
+  .entity-summary,
+  .metric-list,
+  .glitch-grid,
+  .logic-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .frame-header {
+    flex-direction: column;
+  }
+
+  .ambient-readout {
+    right: 16px;
+    left: 16px;
+    border-radius: 8px;
+  }
+}
